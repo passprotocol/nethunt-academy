@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetHunt Academy · Python for Network Analysts</title>
+  <meta name="description" content="A free beginner course from Pass Protocol: learn Python, pandas, and statistics to baseline network traffic and hunt for anomalies. Work in your browser — no install required.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Urbanist:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+  <script>
+    (function () {
+      var path = location.pathname;
+      if (!path.endsWith("/") && !/\.[a-zA-Z0-9]+$/.test(path)) {
+        history.replaceState(null, "", path + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt=""> NETHUNT ACADEMY</a>
+      <nav>
+        <a href="lab/">Web Lab</a>
+        <a href="#videos">Videos</a>
+        <a href="#workbook">Workbook</a>
+        <a href="#notebooks">Notebooks</a>
+        <a href="#data">Data</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">A free course from Pass Protocol</p>
+      <h1 class="wordmark"><span class="nethunt">NETHUNT</span><span class="academy">ACADEMY</span></h1>
+      <p class="lede">
+        Python for network baselining and threat hunting.
+        <strong>For absolute beginners</strong> — no programming experience needed.
+        Every line of code is explained before you write it yourself.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="lab/">Open the Web Lab</a>
+        <a class="btn" href="workbook/NetHunt_Academy_Workbook.pdf">Download the workbook (PDF)</a>
+        <a class="btn" href="#videos">Watch the videos</a>
+      </div>
+    </section>
+
+    <section id="videos">
+      <h2>Videos</h2>
+      <p class="section-lead">Eight narrated modules, about 2 hours 19 minutes in total. Public playlist on the Pass Protocol YouTube channel.</p>
+      <div class="video-box">
+        <p class="kicker">Playlist</p>
+        <h3 style="margin:0 0 8px">NetHunt Academy: Python for Network Analysts</h3>
+        <p class="placeholder">
+          After the videos are uploaded, replace this box with the public playlist.
+          Playlist URL placeholder: <code>{PLAYLIST_URL}</code>
+        </p>
+        <p><a class="btn" href="{PLAYLIST_URL}">Open the YouTube playlist</a></p>
+      </div>
+      <div class="mods" style="margin-top:16px">
+        <article class="mod"><div class="num">00</div><div><h3>Setup and How to Use NetHunt Academy</h3><p>Get Python running in the browser lab or in Jupyter, and meet the course data.</p></div><div class="dur">9:37</div></article>
+        <article class="mod"><div class="num">01</div><div><h3>Python Basics for Network Analysts</h3><p>Variables, lists, dictionaries, if and for, functions, and reading a log file.</p></div><div class="dur">30:15</div></article>
+        <article class="mod"><div class="num">02</div><div><h3>Working with Log Data in pandas</h3><p>Load conn.csv, filter rows, groupby, timestamps, and derived columns.</p></div><div class="dur">22:58</div></article>
+        <article class="mod"><div class="num">03</div><div><h3>Descriptive Statistics for Network Metrics</h3><p>Mean vs. median, spread, percentiles, Tukey’s fence, and histograms.</p></div><div class="dur">17:18</div></article>
+        <article class="mod"><div class="num">04</div><div><h3>Building Baselines</h3><p>Hourly buckets, zero-fill, seasonality, per-host baselines, and rolling windows.</p></div><div class="dur">17:24</div></article>
+        <article class="mod"><div class="num">05</div><div><h3>Detecting Anomalies</h3><p>Z-scores, fences, port scans, beacons, rare values, DNS clues, and thresholds.</p></div><div class="dur">16:42</div></article>
+        <article class="mod"><div class="num">06</div><div><h3>Visualizing Baselines and Anomalies</h3><p>Time series with a baseline band, heatmaps, and the lab Visualizer.</p></div><div class="dur">12:38</div></article>
+        <article class="mod"><div class="num">07</div><div><h3>Capstone: The Hunt</h3><p>Hypothesize, test, rule out the benign, and write a hunt report. The answers stay with you.</p></div><div class="dur">12:26</div></article>
+      </div>
+    </section>
+
+    <section id="lab">
+      <h2>Web Lab</h2>
+      <p class="section-lead">
+        Run every lesson in your browser. Python (with pandas, NumPy, and matplotlib) starts in a Web Worker the first time you open a lesson — nothing you type leaves your computer.
+        Worked examples explain each line; guided practice fills in the blanks; exercises are auto-checked.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="lab/">Open the NetHunt Lab</a>
+      </div>
+    </section>
+
+    <section id="workbook">
+      <h2>Workbook and notebooks</h2>
+      <p class="section-lead">The same lessons as the lab, as a printable workbook and as Jupyter notebooks.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Student workbook</h3>
+          <p>The full course text, worked examples, exercises, and quizzes.</p>
+          <div class="links">
+            <a href="workbook/NetHunt_Academy_Workbook.pdf">PDF</a>
+            <a href="workbook/NetHunt_Academy_Workbook.docx">Word</a>
+            <a href="workbook/NetHunt_Academy_Workbook.html">HTML</a>
+          </div>
+        </article>
+        <article class="card" id="notebooks">
+          <h3>Jupyter notebooks</h3>
+          <p>One notebook per module, plus <code>nethunt_helpers.py</code> and the sample CSVs in the same folder. Requires Python 3.10+, pandas, NumPy, matplotlib, and Jupyter.</p>
+          <div class="links">
+            <a href="notebooks/">Browse the folder</a>
+            <a href="lab/downloads/NetHunt_Academy_Notebooks.zip">Download ZIP</a>
+          </div>
+        </article>
+        <article class="card" id="data">
+          <h3>Sample data</h3>
+          <p>Two weeks of synthetic Zeek-style logs: 39,258 connections and 6,246 DNS queries. Reproducible with seed 1337.</p>
+          <div class="links">
+            <a href="data/conn.csv" download>conn.csv</a>
+            <a href="data/dns.csv" download>dns.csv</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to use this course</h2>
+      <p class="section-lead">Watch a module, then do the lesson in the lab (recommended) or in the matching notebook. Each skill uses the I do / we do / you do pattern, and every exercise can be auto-checked.</p>
+      <p class="note">This site is the <strong>student</strong> package: workbook, lab, notebooks, and data. It does not include the instructor answer key or notebook solutions.</p>
+    </section>
+
+    <footer>
+      <div class="wrap" style="width:100%; padding:0;">
+        <div>NetHunt Academy · Pass Protocol · 2026</div>
+        <div>Python · pandas · baselines · threat hunting</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
