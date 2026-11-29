@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <script>
+    // GitHub Pages project sites live under a subpath. Relative URLs like
+    // "js/py-worker.js" and "data/conn.csv" break if the address is ".../lab"
+    // with no trailing slash (the browser resolves them against the parent).
+    (function () {
+      var path = location.pathname;
+      if (!path.endsWith("/") && !/\.[a-zA-Z0-9]+$/.test(path)) {
+        history.replaceState(null, "", path + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetHunt Academy · Python for Network Baselining & Threat Hunting</title>
+  <meta name="description" content="Interactive lab: learn Python, pandas and statistics to baseline network traffic and hunt for anomalies, right in your browser.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/theme/material-darker.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="menu-btn" class="icon-btn" aria-label="Menu">☰</button>
+    <a class="brand" href="#/"><img src="assets/logo.svg" alt="" width="28" height="28"><span>NetHunt <b>Academy</b></span></a>
+    <span class="spacer"></span>
+    <button id="py-pill" class="pill idle" title="Python runtime status (click to start / retry)"><span class="dot"></span><span class="t">Python not started</span></button>
+    <button id="theme-btn" class="icon-btn" aria-label="Toggle dark theme">🌙</button>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Course navigation">
+      <div id="overall" class="overall"></div>
+      <div class="nav-label">Modules</div>
+      <div id="nav-mods" class="nav-mods"></div>
+      <div class="nav-label">Tools</div>
+      <div class="nav-extra">
+        <a href="#/viz">📈 Visualizer</a>
+        <a href="#/playground">🧪 Playground</a>
+        <a href="#/report">📝 Hunt report</a>
+        <a href="#/glossary">📖 Glossary</a>
+        <a href="#/about">⚙️ About & settings</a>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:2rem">NetHunt Academy needs JavaScript enabled.</p></noscript>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/selection/active-line.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/comment/comment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/runmode/runmode.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script>
+    window.NH.heroSvg = `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#13a89e"/><stop offset="1" stop-color="#3b6ea5"/></linearGradient></defs>
+      <rect x="8" y="10" width="304" height="200" rx="16" fill="var(--card)" stroke="var(--line)"/>
+      <path d="M24 170 L40 168 L56 120 L72 118 L88 122 L104 124 L120 172 L136 170 L152 116 L168 112 L184 120 L200 118 L216 172 L232 168 L248 40 L264 170 L280 116 L296 120" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 150 L296 150 L296 96 L24 96 Z" fill="#13a89e" opacity=".10"/>
+      <circle cx="248" cy="40" r="8" fill="#e0393e"/><circle cx="248" cy="40" r="16" fill="none" stroke="#e0393e" stroke-width="2" opacity=".5"/>
+      <text x="200" y="30" font-size="11" fill="#e0393e" font-family="monospace">z = 18.3</text>
+      <g font-family="monospace" font-size="10" fill="var(--muted)"><text x="24" y="196">Mon</text><text x="120" y="196">Wed</text><text x="216" y="196">Fri</text></g>
+    </svg>`;
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
