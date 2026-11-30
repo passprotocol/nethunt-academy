@@ -133,6 +133,17 @@ dl { margin: .5em 0; }
 dt { font-weight: 700; color: var(--navy); margin-top: .45em; page-break-after: avoid; }
 dd { margin: 0 0 0 1.4em; }
 #glossary + * { margin-top: .4em; }
+
+.video-link { margin: .35em 0 1em; }
+.video-link a {
+  display: inline-block; text-decoration: none; color: #0b7d75;
+  background: #eef8f7; border: 1px solid #bfe6e2; border-radius: 999px;
+  padding: 3px 12px; font-size: 10pt; font-weight: 650;
+}
+.video-link a:hover { border-color: var(--teal); background: #e0f3f1; }
+@media print {
+  .video-link a::after { content: " (" attr(href) ")"; font-weight: 400; color: var(--muted); font-size: 9pt; }
+}
 </style>
 </head>
 <body>
@@ -381,6 +392,7 @@ documentation ranges and domains use the reserved <code>.example</code>
 TLD.</em></p>
 </div>
 <h1 id="m0">Module 0 — Setup and How to Use NetHunt Academy</h1>
+<p class="video-link"><a href="https://youtu.be/XXK4-Q6X8jc" target="_blank" rel="noopener">▶ Watch the Module 0 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -874,6 +886,7 @@ line-by-line walkthrough: every piece you need is explained there.</li>
 0.2.</li>
 </ol>
 <h1 id="m1">Module 1 — Python Basics for Analysts</h1>
+<p class="video-link"><a href="https://youtu.be/m-QLl6idoGU" target="_blank" rel="noopener">▶ Watch the Module 1 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -2118,6 +2131,7 @@ see the real key names.</li>
 string. Use <code>str(mb)</code> or an f-string.</li>
 </ol>
 <h1 id="m2">Module 2 — Working with Log Data in pandas</h1>
+<p class="video-link"><a href="https://youtu.be/bKENk3KzoXU" target="_blank" rel="noopener">▶ Watch the Module 2 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -3013,6 +3027,7 @@ internal destinations.</li>
 <code>bytes_out</code> and count unique <code>dst_ip</code>.</li>
 </ol>
 <h1 id="m3">Module 3 — Descriptive Statistics for Network Metrics</h1>
+<p class="video-link"><a href="https://youtu.be/5I4iaDbwtjQ" target="_blank" rel="noopener">▶ Watch the Module 3 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -3689,6 +3704,7 @@ line-by-line walkthrough: every piece you need is explained there.</li>
 <li><code>(host_stats[&quot;max&quot;] / host_stats[&quot;median&quot;]).idxmax()</code></li>
 </ol>
 <h1 id="m4">Module 4 — Building Baselines</h1>
+<p class="video-link"><a href="https://youtu.be/kOyDypPiu7I" target="_blank" rel="noopener">▶ Watch the Module 4 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -4408,6 +4424,7 @@ every piece you need is explained there.</li>
 <li><code>spikes = hourly[hourly &gt; upper]</code></li>
 </ol>
 <h1 id="m5">Module 5 — Detecting Anomalies</h1>
+<p class="video-link"><a href="https://youtu.be/wi-CV_-d6QI" target="_blank" rel="noopener">▶ Watch the Module 5 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -5343,6 +5360,7 @@ line-by-line walkthrough: every piece you need is explained there.</li>
 the long queries.</li>
 </ol>
 <h1 id="m6">Module 6 — Visualizing Baselines and Anomalies</h1>
+<p class="video-link"><a href="https://youtu.be/Xq0BJryRiQQ" target="_blank" rel="noopener">▶ Watch the Module 6 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
@@ -5992,6 +6010,7 @@ line-by-line walkthrough: every piece you need is explained there.</li>
 <li><code>show_in_visualizer(big, name=&quot;Big uploads&quot;)</code></li>
 </ol>
 <h1 id="m7">Module 7 — Capstone: The Hunt</h1>
+<p class="video-link"><a href="https://youtu.be/kx_S-Jpev88" target="_blank" rel="noopener">▶ Watch the Module 7 video</a></p>
 <div class="objectives">
 <p><strong>Learning objectives.</strong> By the end of this module you
 will be able to:</p>
