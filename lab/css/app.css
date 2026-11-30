@@ -85,6 +85,14 @@ td { border-bottom: 1px solid var(--line); padding: 6px 10px; vertical-align: to
 
 /* ---------- lesson */
 .crumbs { font-size: 13px; color: var(--muted); margin-bottom: 6px; } .crumbs a { color: var(--muted); }
+.video-link { margin: 0 0 16px; }
+.video-link a {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--accent-ink);
+  border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600;
+  text-decoration: none; line-height: 1.4; max-width: 100%;
+}
+.video-link a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .lesson-body h2 { color: var(--navy); margin-top: 34px; padding-top: 8px; border-top: 1px solid var(--line); }
 .lesson-body h3 { color: var(--navy); }
 .lesson-body .objectives { background: color-mix(in srgb, var(--accent) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 5px solid var(--accent); border-radius: 10px; padding: 4px 18px; }
