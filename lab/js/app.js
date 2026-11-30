@@ -242,6 +242,14 @@
       <nav class="pager">${prev ? `<a class="btn" href="#/m/${prev.id}">← Module ${prev.id}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#/m/${next.id}">Module ${next.id}: ${esc(next.title)} →</a>` : `<a class="btn primary" href="#/report">Write your hunt report →</a>`}</nav>
     </article>`;
     const body = main.querySelector(".lesson-body");
+    if (mod.videoUrl) {
+      const p = document.createElement("p");
+      p.className = "video-link";
+      p.innerHTML = `<a href="${esc(mod.videoUrl)}" target="_blank" rel="noopener">▶ Watch the Module ${m} video</a>`;
+      const h1 = body.querySelector("h1");
+      if (h1) h1.insertAdjacentElement("afterend", p);
+      else body.insertAdjacentElement("afterbegin", p);
+    }
     enhanceLessonCode(body, m);
     const list = main.querySelector("#ex-list");
     const prog = P.load();
