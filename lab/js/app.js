@@ -348,6 +348,87 @@ Detection opportunity: <the rule you would deploy to catch this automatically>
     main.querySelector("#rp-dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ta.value], { type: "text/markdown" })); a.download = "nethunt_hunt_report.md"; a.click(); };
   }
 
+  function collectCode() {
+    const code = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("nethunt.code.")) code[k] = localStorage.getItem(k);
+    }
+    return code;
+  }
+  function hasSavedWork() {
+    const p = P.load();
+    if (Object.keys(p.ex || {}).length || Object.keys(p.quiz || {}).length) return true;
+    if (localStorage.getItem("nethunt.report") != null) return true;
+    return Object.keys(collectCode()).length > 0;
+  }
+  function plainObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function parseProgressFile(data) {
+    if (!plainObj(data)) return null;
+    if (plainObj(data.progress) && plainObj(data.progress.ex) && plainObj(data.progress.quiz)) {
+      const code = {};
+      if (data.code != null) {
+        if (!plainObj(data.code)) return null;
+        Object.keys(data.code).forEach((k) => {
+          if (k.startsWith("nethunt.code.") && typeof data.code[k] === "string") code[k] = data.code[k];
+        });
+      }
+      const out = { version: 2, progress: { ex: data.progress.ex, quiz: data.progress.quiz }, code };
+      if (typeof data.report === "string") out.report = data.report;
+      else if (data.report === null) out.report = null;
+      return out;
+    }
+    if (plainObj(data.ex) && plainObj(data.quiz)) return { version: 1, progress: { ex: data.ex, quiz: data.quiz } };
+    return null;
+  }
+  function exportProgress() {
+    const payload = {
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      progress: P.load(),
+      code: collectCode(),
+      report: localStorage.getItem("nethunt.report"),
+    };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+    a.download = "nethunt_progress.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function applyProgress(parsed) {
+    P.save(parsed.progress);
+    if (parsed.version === 2) {
+      Object.keys(localStorage).filter((k) => k.startsWith("nethunt.code.")).forEach((k) => localStorage.removeItem(k));
+      Object.keys(parsed.code || {}).forEach((k) => localStorage.setItem(k, parsed.code[k]));
+      if (parsed.report === null) localStorage.removeItem("nethunt.report");
+      else if (typeof parsed.report === "string") localStorage.setItem("nethunt.report", parsed.report);
+    }
+    renderNav();
+  }
+  async function importProgressFile(file, input) {
+    try {
+      let data;
+      try { data = JSON.parse(await file.text()); }
+      catch (e) { NH.toast("Could not import: that file is not valid JSON."); return; }
+      const parsed = parseProgressFile(data);
+      if (!parsed) { NH.toast("Could not import: that file is not valid NetHunt progress JSON."); return; }
+      if (hasSavedWork() && !confirm("This will overwrite the progress, saved code, and report already in this browser. Continue?")) return;
+      applyProgress(parsed);
+      const nEx = Object.keys(parsed.progress.ex || {}).length;
+      const nQuiz = Object.keys(parsed.progress.quiz || {}).length;
+      const nCode = Object.keys(parsed.code || {}).length;
+      const bits = [`${nEx} exercise${nEx === 1 ? "" : "s"}`, `${nQuiz} quiz module${nQuiz === 1 ? "" : "s"}`];
+      if (parsed.version === 2) {
+        bits.push(`${nCode} saved code file${nCode === 1 ? "" : "s"}`);
+        if (typeof parsed.report === "string") bits.push("the hunt report");
+      }
+      NH.toast("Imported " + bits.join(", ") + ".");
+    } catch (e) {
+      NH.toast("Could not import: that file is not valid NetHunt progress JSON.");
+    } finally {
+      if (input) input.value = "";
+    }
+  }
   function about() {
     main.innerHTML = `<div class="page-head"><h1>About & settings</h1></div>
       <div class="card prose">
@@ -355,12 +436,15 @@ Detection opportunity: <the rule you would deploy to catch this automatically>
         <p>Python runtime: <span id="ab-py">${NH.py.version ? "Python " + esc(NH.py.version.python) + " · Pyodide " + esc(NH.py.version.version) : "not loaded yet"}</span></p>
         <p>All network data is synthetic. Addresses use documentation ranges (RFC 5737) and suspicious domains use the reserved <code>.example</code> TLD.</p>
         <h3>Progress</h3><p>Your exercise progress, saved code, quiz answers and report are stored in this browser's localStorage.</p>
-        <p><button class="btn" id="ab-export">⬇ Export progress</button> <button class="btn danger" id="ab-reset">Reset all progress</button> <button class="btn ghost" id="ab-restart">Restart Python</button></p>
+        <p><button class="btn" id="ab-export">⬇ Export progress</button> <button class="btn" id="ab-import">⬆ Import progress</button><input type="file" id="ab-import-file" accept=".json,application/json" hidden> <button class="btn danger" id="ab-reset">Reset all progress</button> <button class="btn ghost" id="ab-restart">Restart Python</button></p>
         <h3>Keyboard</h3><p><kbd>Ctrl/Cmd</kbd>+<kbd>Enter</kbd> run · <kbd>Shift</kbd>+<kbd>Enter</kbd> run + check · <kbd>Ctrl/Cmd</kbd>+<kbd>/</kbd> comment line · <kbd>Tab</kbd> indent</p>
       </div>`;
     main.querySelector("#ab-reset").onclick = () => { if (confirm("Erase all saved progress and code in this browser?")) { P.reset(); NH.toast("Progress reset."); } };
     main.querySelector("#ab-restart").onclick = () => { NH.py.restart(); NH.toast("Python restarting…"); };
-    main.querySelector("#ab-export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(P.load(), null, 2)], { type: "application/json" })); a.download = "nethunt_progress.json"; a.click(); };
+    main.querySelector("#ab-export").onclick = exportProgress;
+    const importInput = main.querySelector("#ab-import-file");
+    main.querySelector("#ab-import").onclick = () => importInput.click();
+    importInput.onchange = () => { const f = importInput.files[0]; if (f) importProgressFile(f, importInput); };
   }
   function glossary() {
     const g = C.glossary || [];
